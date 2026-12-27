@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VEGA — ویترین چرخان سه‌بعدی استایل‌ها</title>
+  <meta name="description" content="مجموعه استایل‌های منتخب وگا با پلتفرم چرخان سه‌بعدی تعاملی" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="announcement">
+    <span>ارسال رایگان سفارش‌های بالای ۲.۵ میلیون تومان به سراسر کشور</span>
+    <button aria-label="بستن نوار اطلاع‌رسانی" id="closeAnnouncement">×</button>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false">
+      <i></i><i></i><i></i>
+    </button>
+    <nav class="desktop-nav" aria-label="ناوبری اصلی">
+      <a href="#looks">استایل‌ها</a>
+      <a href="#siteFooter">خدمات مشتریان</a>
+      <a href="#siteFooter">ارتباط با ما</a>
+    </nav>
+    <a class="logo" href="#" aria-label="VEGA صفحه نخست"><span>V</span>EGA</a>
+    <div class="header-tools">
+      <button class="icon-button search-button" aria-label="جست‌وجو" id="openSearch">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="5.8"></circle><path d="m15.2 15.2 4.3 4.3"></path></svg>
+      </button>
+      <button class="icon-button" aria-label="حساب کاربری" id="openAccount">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4"></circle><path d="M5.4 20c.8-3.1 3.2-5 6.6-5s5.8 1.9 6.6 5"></path></svg>
+      </button>
+      <button class="icon-button cart-button" aria-label="سبد خرید" id="openCart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h2l1.4 9.2a2 2 0 0 0 2 1.7h7.1a2 2 0 0 0 2-1.7L20 8H7"></path><circle cx="10" cy="19" r="1"></circle><circle cx="17" cy="19" r="1"></circle></svg>
+        <b id="cartBadge">۰</b>
+      </button>
+    </div>
+  </header>
+
+  <aside class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-top">
+      <span class="logo"><span>V</span>EGA</span>
+      <button id="closeMenu" aria-label="بستن منو">×</button>
+    </div>
+    <p class="eyebrow">VEGA NAVIGATION</p>
+    <a href="#looks" class="mobile-link">استایل‌های چرخان <span>01</span></a>
+    <a href="#siteFooter" class="mobile-link">خدمات مشتریان <span>02</span></a>
+    <a href="#siteFooter" class="mobile-link">ارتباط با ما <span>03</span></a>
+    <div class="menu-meta">
+      <a href="#siteFooter">پیگیری سفارش</a>
+      <a href="#siteFooter">راهنمای سایز</a>
+      <a href="#siteFooter">پشتیبانی</a>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main>
+    <!-- سکشن اصلی پلتفرم چرخان ۳۶۰ درجه دقیقاً مطابق طرح مرجع -->
+    <section class="turntable-section" id="looks" aria-label="پلتفرم چرخان سه‌بعدی استایل‌ها">
+      <div class="turntable-stage" id="turntableStage" tabindex="0" aria-roledescription="carousel" aria-label="چرخاندن استایل‌ها با کشیدن موس یا کلیدهای جهت‌نما">
+        
+        <!-- راهنمای ظریف چرخش با درگ -->
+        <div class="drag-pill" id="dragHint" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M7 10l-4 4 4 4"/><path d="M17 10l4 4-4 4"/><path d="M3 14h18"/></svg>
+          <span>بکشید یا بچرخانید · ۳۶۰°</span>
+        </div>
+
+        <!-- دیسک بیضی سه‌بعدی با لبه ضخیم نقره‌ای-سفید و سایه کف -->
+        <div class="podium-wrap" aria-hidden="true">
+          <div class="podium-ambient-shadow"></div>
+          <div class="podium-rim"></div>
+          <div class="podium-surface">
+            <div class="podium-ring"></div>
+          </div>
+        </div>
+
+        <!-- صحنه مدل‌ها روی مدار بیضی سه‌بعدی -->
+        <div class="orbit-models" id="orbitModels">
+          <!-- آیتم‌ها توسط جاوااسکریپت نیز کنترل می‌شوند، اما در HTML هم برای سئو و بارگذاری سریع رندر شده‌اند -->
+          <button class="orbit-item" type="button" data-index="0" aria-label="انتخاب ست VG7">
+            <span class="cast-shadow" aria-hidden="true"></span>
+            <img src="assets/looks/look-01.png?v=15" alt="مدل ست طوسی نیم‌زیپ VG7" draggable="false" />
+          </button>
+          <button class="orbit-item" type="button" data-index="1" aria-label="انتخاب ست پولوبافت VG1">
+            <span class="cast-shadow" aria-hidden="true"></span>
+            <img src="assets/looks/look-03.png?v=15" alt="مدل پولوشرت بافت سبز تیره و شلوار کرم" draggable="false" />
+          </button>
+          <button class="orbit-item" type="button" data-index="2" aria-label="انتخاب ست جین شرپا VG2">
+            <span class="cast-shadow" aria-hidden="true"></span>
+            <img src="assets/looks/look-06.png?v=15" alt="مدل کت جین یقه خز و شلوار مشکی" draggable="false" />
+          </button>
+          <button class="orbit-item" type="button" data-index="3" aria-label="انتخاب ست ترک‌ژاکت رترو VG3">
+            <span class="cast-shadow" aria-hidden="true"></span>
+            <img src="assets/looks/look-05.png?v=15" alt="مدل ترک‌ژاکت سرمه‌ای و زرشکی" draggable="false" />
+          </button>
+          <button class="orbit-item" type="button" data-index="4" aria-label="انتخاب ست هودی اسپرسو VG4">
+            <span class="cast-shadow" aria-hidden="true"></span>
+            <img src="assets/looks/look-04.png?v=15" alt="مدل هودی قهوه‌ای اسپرسو و اسلش زغالی" draggable="false" />
+          </button>
+          <button class="orbit-item" type="button" data-index="5" aria-label="انتخاب ست بامبر زغالی VG5">
+            <span class="cast-shadow" aria-hidden="true"></span>
+            <img src="assets/looks/look-07.png?v=15" alt="مدل کاپشن بامبر طوسی تیره" draggable="false" />
+          </button>
+          <button class="orbit-item" type="button" data-index="6" aria-label="انتخاب ست هودی سرمه‌ای اورسایز VG6">
+            <span class="cast-shadow" aria-hidden="true"></span>
+            <img src="assets/looks/look-02.png?v=15" alt="مدل ست هودی و شلوار سرمه‌ای اورسایز" draggable="false" />
+          </button>
+        </div>
+
+        <!-- دکمه کپسولی تیره خرید این محصول دقیقاً پایین استند روی مدل جلو -->
+        <button class="buy-button" id="buyLook" type="button">
+          <span class="bag-svg" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <rect x="4.5" y="6.5" width="15" height="13.5" rx="2.6"></rect>
+              <path d="M8.5 6.5V5.8a3.5 3.5 0 0 1 7 0v.7"></path>
+              <path d="M9.6 11.2a2.4 2.4 0 0 0 4.8 0"></path>
+            </svg>
+          </span>
+          <span id="buyButtonLabel">خرید این محصول</span>
+        </button>
+
+        <!-- فلش‌های چپ و راست روی استیج برای چرخش سریع -->
+        <button class="stage-arrow stage-prev" id="previousLook" type="button" aria-label="چرخش به استایل قبلی">
+          <svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+        <button class="stage-arrow stage-next" id="nextLook" type="button" aria-label="چرخش به استایل بعدی">
+          <svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg>
+        </button>
+      </div>
+
+      <!-- عنوان پایین سکو دقیقاً مشابه تصویر (LOOK 07 / ست VG7) + نقاط وضعیت و دکمه اتوپلی -->
+      <div class="look-footer">
+        <div class="look-caption" aria-live="polite">
+          <span class="look-code" id="lookCode">LOOK 07</span>
+          <strong class="look-title" id="lookTitle">ست VG7</strong>
+          <em class="look-price" id="lookPrice">۳,۴۸۰,۰۰۰ تومان</em>
+        </div>
+
+        <div class="turntable-bar">
+          <button class="autoplay-toggle is-playing" id="autoplayToggle" type="button" aria-pressed="true" title="توقف یا شروع چرخش خودکار">
+            <span class="spin-dot"></span>
+            <small id="autoplayText">چرخش خودکار: فعال</small>
+          </button>
+          <div class="look-dots" id="lookDots" role="tablist" aria-label="انتخاب مستقیم استایل"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="siteFooter">
+    <div class="footer-head">
+      <a class="footer-logo" href="#"><span>V</span>EGA</a>
+      <p>Designed for the way you move.</p>
+    </div>
+    <div class="footer-grid">
+      <div>
+        <p class="footer-title">دسترسی سریع</p>
+        <a href="#looks">ویترین چرخان ۳۶۰°</a>
+        <a href="#siteFooter">ارتباط با استودیو</a>
+      </div>
+      <div>
+        <p class="footer-title">خدمات مشتریان</p>
+        <a href="#siteFooter">راهنمای سایزبندی</a>
+        <a href="#siteFooter">شرایط ارسال و تعویض</a>
+        <a href="#siteFooter">سؤالات متداول</a>
+      </div>
+      <div>
+        <p class="footer-title">همراه ما باشید</p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Telegram">TG</a>
+          <a href="#" aria-label="Pinterest">PI</a>
+        </div>
+        <p class="footer-note">پشتیبانی شنبه تا پنجشنبه<br>ساعت ۱۰ الی ۱۸</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© ۲۰۲۶ VEGA STUDIO — ALL RIGHTS RESERVED</span>
+      <span>TEHRAN / HELSINKI</span>
+      <button id="backToTop" type="button">بازگشت به بالا ↑</button>
+    </div>
+  </footer>
+
+  <!-- پنل جست‌وجوی زنده و واقعی محصولات -->
+  <div class="search-panel" id="searchPanel" aria-hidden="true">
+    <div class="search-container">
+      <div class="search-top">
+        <p class="eyebrow">SEARCH VEGA LOOKS</p>
+        <button id="closeSearch" type="button" aria-label="بستن جستجو">×</button>
+      </div>
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="جست‌وجوی نام ست، کد لوک (مثلاً VG7)، رنگ یا لباس..." autocomplete="off" />
+        <button id="clearSearch" class="clear-search" type="button" hidden aria-label="پاک کردن متن">پاک کردن</button>
+      </div>
+      <div class="search-tags" id="searchTags">
+        <span>پیشنهاد سریع:</span>
+        <button type="button" data-query="VG7">ست VG7</button>
+        <button type="button" data-query="هودی">هودی</button>
+        <button type="button" data-query="جین">کت جین</button>
+        <button type="button" data-query="بامبر">کاپشن بامبر</button>
+        <button type="button" data-query="سرمه‌ای">سرمه‌ای</button>
+      </div>
+      <div class="search-meta" id="searchMeta">نمایش همه ۷ استایل موجود در ویترین</div>
+      <div class="search-results" id="searchResults" role="listbox" aria-label="نتایج جست‌وجو"></div>
+    </div>
+  </div>
+
+  <!-- پنل سبد خرید پویا -->
+  <div class="cart-panel" id="cartPanel" aria-hidden="true">
+    <button class="panel-close" id="closeCart" type="button" aria-label="بستن سبد خرید">×</button>
+    <p class="eyebrow">SHOPPING BAG</p>
+    <h2>سبد خرید شما</h2>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="empty-cart" id="emptyCart">
+      <span>+</span>
+      <p>سبد خرید شما فعلاً خالی است.</p>
+      <button id="goToCollection" type="button">انتخاب از ویترین چرخان</button>
+    </div>
+    <div class="cart-summary" id="cartSummary" hidden>
+      <div class="cart-total-row">
+        <span>جمع کل سفارش</span>
+        <strong id="cartTotalText">۰ تومان</strong>
+      </div>
+      <button class="checkout-btn" id="checkoutBtn" type="button">ادامه و ثبت سفارش ←</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span>✓</span>
+    <p>محصول به سبد خرید اضافه شد.</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
